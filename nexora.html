@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexora — The AI growth partner for businesses ready to scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #14121f;
+    --ink-soft: #524d64;
+    --ink-faint: #8b86a0;
+    --indigo: #4f46e5;
+    --indigo-deep: #3730a3;
+    --violet: #7c3aed;
+    --sky: #3b82f6;
+    --mist: #f6f5fd;
+    --mist-deep: #eeecfb;
+    --line: #e7e4f2;
+    --font-display: "Instrument Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  ::selection { background: var(--indigo); color: white; }
+  a { text-decoration: none; color: inherit; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+  .logo { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+  nav.links { display: flex; align-items: center; gap: 32px; }
+  nav.links a.navlink { font-size: 14px; font-weight: 500; color: var(--ink-soft); transition: color .15s; }
+  nav.links a.navlink:hover { color: var(--indigo); }
+  .btn-primary {
+    background: var(--ink); color: white; padding: 10px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; transition: background .15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--indigo); }
+  .btn-ghost {
+    border: 1px solid var(--line); padding: 10px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; transition: all .15s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); }
+
+  /* Hero */
+  .hero { padding: 64px 24px 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+    background: var(--mist); padding: 5px 14px; border-radius: 999px; font-size: 12px;
+    font-weight: 500; color: var(--indigo-deep);
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--indigo); }
+  h1.hero-title {
+    font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
+    font-size: 46px; line-height: 1.1; margin-top: 20px;
+  }
+  .hero-sub { margin-top: 20px; max-width: 460px; font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+  .hero-ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .mock-card {
+    border: 1px solid var(--line); background: rgba(246,245,253,0.6); border-radius: 24px; padding: 24px;
+  }
+  .mock-card .mock-top { display: flex; align-items: center; justify-content: space-between; }
+  .mock-mono { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+  .mock-live {
+    display: inline-flex; align-items: center; gap: 6px; background: white; padding: 4px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--indigo-deep);
+  }
+  .mock-live .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+  .mock-grid { margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mock-tile { background: white; border-radius: 12px; padding: 12px; }
+  .mock-tile .label { font-size: 11px; color: var(--ink-faint); }
+  .mock-tile .value { margin-top: 4px; font-family: var(--font-display); font-size: 13px; font-weight: 600; }
+
+  /* Section shared */
+  section.band { border-top: 1px solid var(--line); }
+  section.band.tint { background: rgba(246,245,253,0.4); }
+  .section-pad { padding: 80px 24px; }
+  .kicker-line { height: 20px; width: 96px; opacity: .7; }
+  h2.section-title {
+    font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
+    font-size: 34px; margin-top: 16px; max-width: 640px; line-height: 1.15;
+  }
+  .section-lede { margin-top: 16px; max-width: 640px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+
+  /* Problem cards */
+  .grid-3 { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid var(--line); background: white; border-radius: 16px; padding: 28px;
+  }
+  .card.tinted { background: var(--mist); border: none; }
+  .card h3 { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .card p { margin-top: 8px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* Solutions grid */
+  .grid-2 { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .module-card {
+    border: 1px solid var(--line); border-radius: 16px; padding: 28px; background: white;
+    transition: border-color .15s;
+  }
+  .module-card:hover { border-color: rgba(79,70,229,0.4); }
+  .module-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+  .module-card > p { margin-top: 8px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  .feat-grid { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .feat-item { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink-soft); }
+  .feat-item .bullet { margin-top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
+
+  /* How it works */
+  .steps-3 { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  @media (max-width: 860px) { .steps-3 { grid-template-columns: 1fr; } }
+  .step-num { font-family: var(--font-mono); font-size: 14px; color: var(--indigo); }
+  .step-title { margin-top: 12px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .step-body { margin-top: 8px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* Who it helps */
+  .chips { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { border: 1px solid var(--line); background: white; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+
+  /* Founder */
+  .founder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 80px 24px; }
+  @media (max-width: 860px) { .founder-grid { grid-template-columns: 1fr; padding: 60px 24px; } }
+  .eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .founder-grid p { margin-top: 16px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+
+  /* Waitlist */
+  .waitlist-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+  form.waitlist { margin-top: 40px; max-width: 640px; margin-left: auto; margin-right: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+  @media (max-width: 640px) { form.waitlist { grid-template-columns: 1fr; } }
+  form.waitlist label { font-size: 13px; font-weight: 500; margin-bottom: 6px; display: block; }
+  form.waitlist input, form.waitlist select {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+    font-size: 14px; font-family: var(--font-body); outline: none; transition: border-color .15s;
+  }
+  form.waitlist input:focus, form.waitlist select:focus { border-color: var(--indigo); }
+  .full { grid-column: 1 / -1; }
+  .submit-btn {
+    grid-column: 1 / -1; margin-top: 8px; background: var(--indigo); color: white; border: none;
+    padding: 13px; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background .15s; font-family: var(--font-body);
+  }
+  .submit-btn:hover { background: var(--indigo-deep); }
+  .success-box {
+    margin-top: 40px; max-width: 640px; margin-left: auto; margin-right: auto;
+    background: var(--mist); border-radius: 16px; padding: 32px; text-align: center; display: none;
+  }
+  .success-box.show { display: block; }
+  .success-box h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .success-box p { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); }
+  .footer-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding: 56px 24px 0; max-width: 1152px; margin: 0 auto; }
+  .footer-brand { max-width: 320px; }
+  .footer-brand .logo { margin-bottom: 12px; }
+  .footer-brand p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+  .footer-cols { display: flex; gap: 64px; }
+  .footer-col .h { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .footer-col a { display: block; margin-top: 12px; font-size: 13.5px; color: var(--ink-soft); }
+  .footer-col a:first-of-type { margin-top: 12px; }
+  .footer-col a + a { margin-top: 8px; }
+  .footer-bottom {
+    margin-top: 48px; border-top: 1px solid var(--line); padding: 24px; max-width: 1152px; margin-left: auto; margin-right: auto;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" style="display:flex; align-items:center; gap:10px;">
+      <svg width="30" height="30" viewBox="0 0 90 90"><rect width="90" height="90" rx="20" fill="url(#navGrad)" /><defs><linearGradient id="navGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#4f46e5"/><stop offset="55%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><text x="45" y="66" font-size="62" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="'Instrument Sans', system-ui, sans-serif">N</text><rect x="54" y="20" width="20" height="4.5" rx="2.25" fill="#ffffff" opacity="0.9" transform="rotate(-38 64 22)" /></svg>
+      Nexora
+    </a>
+    <nav class="links">
+      <a class="navlink" href="#solutions">Solutions</a>
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#waitlist">Contact</a>
+      <a class="btn-primary" href="#waitlist">Join Early Access</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span>Building from Arusha, Tanzania</span>
+      <h1 class="hero-title">The AI growth partner for businesses ready to scale.</h1>
+      <p class="hero-sub">Nexora helps businesses build their digital presence, attract customers, and automate growth through AI powered tools.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#waitlist">Join Early Access</a>
+        <a class="btn-ghost" href="#solutions">Explore Nexora</a>
+      </div>
+    </div>
+    <div class="mock-card">
+      <div class="mock-top">
+        <span class="mock-mono">growth-signal.live</span>
+        <span class="mock-live"><span class="dot"></span>Live</span>
+      </div>
+      <svg viewBox="0 0 640 280" style="margin-top:16px; width:100%; height:220px;">
+        <defs>
+          <linearGradient id="gStroke" x1="0" y1="280" x2="640" y2="0">
+            <stop offset="0%" stop-color="#4f46e5" />
+            <stop offset="55%" stop-color="#7c3aed" />
+            <stop offset="100%" stop-color="#3b82f6" />
+          </linearGradient>
+          <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="280">
+            <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 230 C 60 235, 100 245, 140 220 C 180 195, 190 150, 230 160 C 270 170, 280 210, 320 200 C 360 190, 370 120, 420 100 C 470 80, 480 130, 520 100 C 560 70, 570 40, 640 20 L 640 280 L 0 280 Z" fill="url(#gFill)" />
+        <path id="drawline" d="M0 230 C 60 235, 100 245, 140 220 C 180 195, 190 150, 230 160 C 270 170, 280 210, 320 200 C 360 190, 370 120, 420 100 C 470 80, 480 130, 520 100 C 560 70, 570 40, 640 20" stroke="url(#gStroke)" stroke-width="3" stroke-linecap="round" fill="none" />
+        <circle cx="640" cy="20" r="6" fill="#3b82f6">
+          <animate attributeName="r" values="5;8;5" dur="2.4s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="1;0.5;1" dur="2.4s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+      <div class="mock-grid">
+        <div class="mock-tile"><div class="label">Opportunity found</div><div class="value">Local search gap</div></div>
+        <div class="mock-tile"><div class="label">Next action</div><div class="value">Launch landing page</div></div>
+        <div class="mock-tile"><div class="label">Automation</div><div class="value">3 workflows active</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap section-pad">
+    <svg class="kicker-line" viewBox="0 0 120 24"><path d="M0 18 C 12 19, 18 21, 24 16 C 30 11, 32 8, 40 10 C 48 12, 50 15, 58 13 C 66 11, 68 4, 78 3 C 88 2, 92 7, 100 5 C 108 3, 112 2, 120 1" stroke="url(#dg1)" stroke-width="2" stroke-linecap="round" fill="none" /><defs><linearGradient id="dg1" x1="0" y1="0" x2="120" y2="0"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs></svg>
+    <h2 class="section-title">Great businesses stay invisible for reasons that have nothing to do with quality.</h2>
+    <p class="section-lede">A hotel with real hospitality. A clothing brand with real craft. A gym with a real community. What's missing usually isn't the product, it's access to the digital tools that would let people find it.</p>
+    <div class="grid-3">
+      <div class="card"><h3>Agencies are expensive</h3><p>Professional growth support is priced for businesses that have already scaled, not the ones trying to get there.</p></div>
+      <div class="card"><h3>Tools are disconnected</h3><p>A website tool here, an ad platform there, a scheduling app somewhere else, none of them talk to each other.</p></div>
+      <div class="card"><h3>DIY needs expertise</h3><p>Doing it yourself means becoming a marketer, a designer, and a developer, on top of running the business.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions" class="wrap section-pad">
+  <svg class="kicker-line" viewBox="0 0 120 24"><path d="M0 18 C 12 19, 18 21, 24 16 C 30 11, 32 8, 40 10 C 48 12, 50 15, 58 13 C 66 11, 68 4, 78 3 C 88 2, 92 7, 100 5 C 108 3, 112 2, 120 1" stroke="url(#dg2)" stroke-width="2" stroke-linecap="round" fill="none" /><defs><linearGradient id="dg2" x1="0" y1="0" x2="120" y2="0"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs></svg>
+  <h2 class="section-title">One platform, four capabilities.</h2>
+  <p class="section-lede">Nexora combines what used to take an agency, three tools, and a technical co-founder into a single AI powered growth partner.</p>
+  <div class="grid-2">
+    <div class="module-card">
+      <h3>AI Growth Assistant</h3>
+      <p>An AI business partner that understands your goals and recommends the next best action, every week.</p>
+      <div class="feat-grid">
+        <div class="feat-item"><span class="bullet"></span>Personalized recommendations</div>
+        <div class="feat-item"><span class="bullet"></span>Business insights</div>
+        <div class="feat-item"><span class="bullet"></span>Opportunity discovery</div>
+        <div class="feat-item"><span class="bullet"></span>Strategic guidance</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <h3>Digital Presence Builder</h3>
+      <p>Build and improve how your business shows up online, without hiring an agency.</p>
+      <div class="feat-grid">
+        <div class="feat-item"><span class="bullet"></span>Website creation</div>
+        <div class="feat-item"><span class="bullet"></span>Branding assistance</div>
+        <div class="feat-item"><span class="bullet"></span>Content generation</div>
+        <div class="feat-item"><span class="bullet"></span>Search & social optimization</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <h3>Customer Acquisition Engine</h3>
+      <p>Turn visitors into customers with tools built for conversion, not just traffic.</p>
+      <div class="feat-grid">
+        <div class="feat-item"><span class="bullet"></span>Campaign creation</div>
+        <div class="feat-item"><span class="bullet"></span>Landing pages</div>
+        <div class="feat-item"><span class="bullet"></span>Lead capture</div>
+        <div class="feat-item"><span class="bullet"></span>Customer journeys</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <h3>Business Automation</h3>
+      <p>Let AI handle the repetitive work so your time goes to the business, not admin.</p>
+      <div class="feat-grid">
+        <div class="feat-item"><span class="bullet"></span>AI workflows</div>
+        <div class="feat-item"><span class="bullet"></span>Customer follow ups</div>
+        <div class="feat-item"><span class="bullet"></span>Business processes</div>
+        <div class="feat-item"><span class="bullet"></span>Integrations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap section-pad">
+    <h2 class="section-title">How Nexora works</h2>
+    <div class="steps-3">
+      <div><div class="step-num">01</div><div class="step-title">Understand the business</div><div class="step-body">Nexora learns your goals, your customers, and where you're losing ground.</div></div>
+      <div><div class="step-num">02</div><div class="step-title">Build growth systems</div><div class="step-body">Presence, acquisition, and automation get built around what your business actually needs.</div></div>
+      <div><div class="step-num">03</div><div class="step-title">Scale with AI</div><div class="step-body">As results come in, the AI Growth Assistant keeps recommending the next right move.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section-pad">
+  <h2 class="section-title">Who Nexora helps</h2>
+  <div class="chips">
+    <span class="chip">Small businesses</span>
+    <span class="chip">Entrepreneurs</span>
+    <span class="chip">Startups</span>
+    <span class="chip">Organizations</span>
+  </div>
+</section>
+
+<section class="band tint" id="about">
+  <div class="founder-grid wrap">
+    <div>
+      <svg class="kicker-line" viewBox="0 0 120 24"><path d="M0 18 C 12 19, 18 21, 24 16 C 30 11, 32 8, 40 10 C 48 12, 50 15, 58 13 C 66 11, 68 4, 78 3 C 88 2, 92 7, 100 5 C 108 3, 112 2, 120 1" stroke="url(#dg3)" stroke-width="2" stroke-linecap="round" fill="none" /><defs><linearGradient id="dg3" x1="0" y1="0" x2="120" y2="0"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs></svg>
+      <h2 style="font-family:var(--font-display); font-weight:600; font-size:24px; margin-top:16px; letter-spacing:-0.02em;">Built from work on the ground, not a market report.</h2>
+      <p>Before Nexora was a platform, it was a pattern I kept running into while working directly with hotels, schools, cosmetics brands, fitness studios, and clothing businesses. Every one of them had something worth growing. None of them had affordable access to the digital infrastructure that growth actually requires. Nexora is that infrastructure, built as software instead of a one-off project.</p>
+    </div>
+    <div>
+      <div class="eyebrow">Early validation</div>
+      <p>This platform is informed by direct, hands-on work across hospitality, education, retail and clothing, fitness, and cosmetics businesses, real engagements that surfaced the same growth gap again and again. That firsthand pattern, not a survey or a report, is what Nexora is built to close.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section-pad" id="waitlist">
+  <div class="waitlist-wrap">
+    <h2 class="section-title" style="margin-left:auto; margin-right:auto;">Get early access</h2>
+    <p class="section-lede" style="margin-left:auto; margin-right:auto;">We're onboarding a first group of businesses as Nexora rolls out. Tell us about your business and we'll be in touch.</p>
+  </div>
+
+  <form class="waitlist" id="waitlistForm">
+    <div><label>Name</label><input name="name" required type="text" /></div>
+    <div><label>Email</label><input name="email" required type="email" /></div>
+    <div><label>Business name</label><input name="businessName" required type="text" /></div>
+    <div>
+      <label>Business type</label>
+      <select name="businessType" required>
+        <option value="" selected disabled>Select one</option>
+        <option>Hospitality & Tourism</option>
+        <option>Education</option>
+        <option>Retail & Clothing</option>
+        <option>Fitness & Wellness</option>
+        <option>Cosmetics & Beauty</option>
+        <option>Professional Services</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div><label>Country</label><input name="country" required type="text" /></div>
+    <div><label>Biggest growth challenge</label><input name="challenge" required type="text" /></div>
+    <button class="submit-btn" type="submit">Join Early Access</button>
+  </form>
+
+  <div class="success-box" id="successBox">
+    <h3>You're on the list.</h3>
+    <p>We'll reach out as early access opens. In the meantime, keep building.</p>
+  </div>
+
+  <div style="text-align:center; margin-top:24px;">
+    <button id="toggleAdmin" style="background:none; border:none; font-size:12px; color:var(--ink-faint); cursor:pointer; text-decoration:underline;">
+      View submissions saved in this demo
+    </button>
+  </div>
+  <div id="adminPanel" style="display:none; max-width:640px; margin:20px auto 0; border:1px solid var(--line); border-radius:16px; padding:20px;">
+    <div style="font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin-bottom:12px;">
+      DEMO STORAGE — visible to anyone with this preview link, not your real database
+    </div>
+    <div id="adminList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <svg width="26" height="26" viewBox="0 0 90 90"><rect width="90" height="90" rx="20" fill="url(#footGrad)" /><defs><linearGradient id="footGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#4f46e5"/><stop offset="55%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs><text x="45" y="66" font-size="62" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="'Instrument Sans', system-ui, sans-serif">N</text><rect x="54" y="20" width="20" height="4.5" rx="2.25" fill="#ffffff" opacity="0.9" transform="rotate(-38 64 22)" /></svg>
+        Nexora
+      </div>
+      <p>The AI growth partner for businesses ready to scale. Built in Arusha, Tanzania. Building globally.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="h">Company</div>
+        <a href="#about">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#waitlist">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="h">Get started</div>
+        <a href="#waitlist">Join early access</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Nexora. All rights reserved.</span>
+    <span>Arusha, Tanzania — building globally.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('drawline').style.strokeDasharray = '900';
+  document.getElementById('drawline').style.strokeDashoffset = '900';
+  document.getElementById('drawline').animate(
+    [{ strokeDashoffset: 900 }, { strokeDashoffset: 0 }],
+    { duration: 1600, easing: 'ease-out', fill: 'forwards' }
+  );
+
+  const waitlistForm = document.getElementById('waitlistForm');
+  waitlistForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(this).entries());
+    data.submittedAt = new Date().toISOString();
+
+    try {
+      await window.storage.set('waitlist:' + Date.now(), JSON.stringify(data), true);
+    } catch (err) {
+      console.error('Storage error:', err);
+    }
+
+    this.style.display = 'none';
+    document.getElementById('successBox').classList.add('show');
+  });
+
+  async function loadSubmissions() {
+    const listEl = document.getElementById('adminList');
+    listEl.innerHTML = '<div style="font-size:13px; color:var(--ink-faint);">Loading...</div>';
+    try {
+      const keys = await window.storage.list('waitlist:', true);
+      if (!keys || !keys.keys || keys.keys.length === 0) {
+        listEl.innerHTML = '<div style="font-size:13px; color:var(--ink-faint);">No submissions yet.</div>';
+        return;
+      }
+      const entries = [];
+      for (const k of keys.keys) {
+        try {
+          const res = await window.storage.get(k, true);
+          if (res) entries.push(JSON.parse(res.value));
+        } catch (e) {}
+      }
+      entries.sort((a, b) => (b.submittedAt || '').localeCompare(a.submittedAt || ''));
+      listEl.innerHTML = entries.map(en => `
+        <div style="border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-align:left;">
+          <div style="font-size:13px; font-weight:600;">${en.name || '(no name)'} — ${en.businessName || ''}</div>
+          <div style="font-size:12px; color:var(--ink-soft); margin-top:2px;">${en.email || ''} · ${en.businessType || ''} · ${en.country || ''}</div>
+          <div style="font-size:12px; color:var(--ink-faint); margin-top:2px;">${en.challenge || ''}</div>
+        </div>
+      `).join('');
+    } catch (err) {
+      listEl.innerHTML = '<div style="font-size:13px; color:var(--ink-faint);">Could not load submissions.</div>';
+    }
+  }
+
+  const adminPanel = document.getElementById('adminPanel');
+  document.getElementById('toggleAdmin').addEventListener('click', function () {
+    const showing = adminPanel.style.display !== 'none';
+    adminPanel.style.display = showing ? 'none' : 'block';
+    if (!showing) loadSubmissions();
+  });
+</script>
+
+</body>
+</html>
